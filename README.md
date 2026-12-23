@@ -1,114 +1,151 @@
-# Exp-4-Mux-Demux
-# Design and Verification of 2:1 Multiplexer and 1:2 Demultiplexer
-## Aim
-To design and verify a 2:1 Multiplexer and a 1:2 Demultiplexer using Verilog HDL.
-## Theory / Synopsis
-A 2:1 Multiplexer (MUX) selects one of two data inputs, A or B, and routes it to a single output Y based on the value of the select line S. A 1:2 Demultiplexer (DEMUX) performs the reverse operation: it routes a single data input D to one of two outputs, Y0 or Y1, based on the select line S.
-Boolean Functions
-### 2:1 Multiplexer:
-•	Y = S'.A + S.B
-### 1:2 Demultiplexer:
-•	Y0 = S'.D
-•	Y1 = S.D
-## Files to be Created
 
-<img width="575" height="65" alt="image" src="https://github.com/user-attachments/assets/04c2d90c-0b6b-4b35-b603-d0e10e1e4f00" />
+# EXP-4-Mux-Demux
+
+## EXPERIMENT 4
+### DESIGN AND VERIFICATION OF 2:1 MULTIPLEXER AND 1:2 DEMULTIPLEXER
+
+## Aim
+
+To implement a 2:1 Multiplexer and a 1:2 Demultiplexer using Verilog HDL and validate their operation through simulation.
+
+## Theory / Overview
+
+A Multiplexer is a digital circuit that chooses one input from multiple data sources and transfers the selected input to a single output. In a 2:1 MUX, the selection is controlled by a single select line S.
+
+A Demultiplexer performs the opposite operation. It accepts one data input and directs it to one of the available output lines depending on the select signal. A 1:2 DEMUX consists of one data input and two outputs.
+
+## Boolean Expressions
+
+### 2:1 Multiplexer
+
+- Y = S'.A + S.B
+
+### 1:2 Demultiplexer
+
+- Y0 = S'.D
+- Y1 = S.D
+
+## Files Used
+
+| File Name | Purpose |
+|---|---|
+| mux_demux.v | Contains the MUX and DEMUX design modules |
+| mux_demux_tb.v | Applies test inputs and generates simulation data |
+| mux_demux.vcd | Stores the simulation waveforms |
 
 ## Design / RTL Program
 
-
-## **Testbench Program
-
-
+## Testbench Program
 
 ## Truth Table
 
 ### 2:1 Multiplexer
 
-<img width="573" height="154" alt="image" src="https://github.com/user-attachments/assets/96dd3fa2-7747-402d-b88f-17c11e28fcbb" />
+The output Y follows the selected input according to the select line S.
+
+<img width="573" height="154" alt="MUX Truth Table" src="https://github.com/user-attachments/assets/96dd3fa2-7747-402d-b88f-17c11e28fcbb" />
 
 ### 1:2 Demultiplexer
 
-<img width="583" height="90" alt="image" src="https://github.com/user-attachments/assets/4bc21b52-1db5-4302-afab-ebb0b9d5a74b" />
+The input D is transferred to the output selected by S, while the other output remains LOW.
+
+<img width="583" height="90" alt="DEMUX Truth Table" src="https://github.com/user-attachments/assets/4bc21b52-1db5-4302-afab-ebb0b9d5a74b" />
 
 ## Simulation Procedure
 
-STEP 1 – Open Terminal
-Open a terminal in the experiment folder.
+### STEP 1 – Open Terminal
 
-STEP 2 – Load Synopsys Environment
+Start the Linux terminal and navigate to the folder containing the experiment files.
+
+### STEP 2 – Set Up Synopsys Environment
+
+Load the required tools using:
+
+```bash
 source /synopsys/start.sh
+```
 
-STEP 3 – Compile Using VCS
+### STEP 3 – Compile the Verilog Design
+
+Execute the following VCS command:
+
+```bash
 vcs mux_demux.v mux_demux_tb.v -full64
-If compilation is successful, VCS generates the simulation executable:
-simv
+```
 
-STEP 4 – Run Simulation
+After successful compilation, an executable named `simv` will be generated.
+
+### STEP 4 – Execute the Simulation
+
+Run the simulation using:
+
+```bash
 ./simv
-The terminal displays the input combinations and corresponding outputs Y, Y0, and Y1.
-A VCD waveform file is also generated:
-mux_demux.vcd
+```
 
-STEP 5 – Open DVE
+The terminal displays the input values and their corresponding outputs Y, Y0 and Y1.
 
-dve -full64
-Other option
+The waveform data is saved in:
+
+`mux_demux.vcd`
+
+### STEP 5 – Launch DVE
+
+Start the waveform viewer:
+
+```bash
 dve -full64 &
-A DVE environment will open.
-DVE Waveform Verification
-In DVE:
-•	Open the testbench hierarchy.
-•	Locate the signals:
-o	A
-o	B
-o	S
-o	Y
-o	D
-o	Y0
-o	Y1
-•	Add the signals to the waveform window.
-•	Run/inspect the waveform.
-•	Verify that Y = A whenever S = 0, and Y = B whenever S = 1.
-•	Verify that Y0 = D and Y1 = 0 whenever S = 0, and Y1 = D and Y0 = 0 whenever S = 1.
-•	Confirm that Y0 and Y1 are never both high at the same time, since only one output is active per select value.
-The waveform should agree with the truth table.
+```
+
+The DVE graphical interface will appear.
+
+## DVE Waveform Verification
+
+Perform the following checks in the DVE environment:
+
+1. Expand and open the testbench hierarchy.
+2. Identify the signals A, B, S, Y, D, Y0 and Y1.
+3. Add the required signals to the waveform window.
+4. Execute the simulation and observe the signal transitions.
+5. Check that the MUX output follows A when S = 0.
+6. Verify that the MUX output follows B when S = 1.
+7. Confirm that the DEMUX sends D to Y0 when S = 0.
+8. Check that the DEMUX sends D to Y1 when S = 1.
+9. Ensure that the two DEMUX outputs are never simultaneously HIGH.
+
+Compare the waveform results with the respective truth tables.
 
 ## Expected Result
 
-The 2:1 Multiplexer and 1:2 Demultiplexer were realized using Verilog HDL:
+The 2:1 Multiplexer and 1:2 Demultiplexer are implemented using Verilog HDL with the following expressions:
 
-•	Y = S'.A + S.B
-•	Y0 = S'.D, Y1 = S.D
+- MUX: Y = S'.A + S.B
+- DEMUX: Y0 = S'.D
+- DEMUX: Y1 = S.D
 
-The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis, matching the expected truth table.
+The circuits are expected to operate according to their select inputs. Their functionality is checked through VCS simulation and DVE waveform verification.
 
-## Output
-
+## OUTPUT
 
 ## Viva-Voce Questions
 
-•	What is a Multiplexer, and why is it called a 'data selector'?
-
-•	What is a Demultiplexer, and how does it differ functionally from a Multiplexer?
-
-•	How many select lines are required for an 8:1 MUX and a 1:8 DEMUX?
-
-•	Write the Boolean expression for a 4:1 Multiplexer.
-
-•	What is the purpose of a Verilog testbench?
-
-•	Why is a VCD file generated, and what does $dumpvars(0, tb) do?
-
-•	What is the purpose of ./simv?
-
-•	What is the difference between simulation and synthesis?
-
-•	How would you extend the 2:1 MUX design to a 4:1 MUX using two 2:1 MUXes?
+1. What is the main application of a Multiplexer in digital systems?
+2. What happens to an unselected input in a Multiplexer?
+3. How does a select line control data transmission?
+4. What is meant by data distribution in a Demultiplexer?
+5. Can a Demultiplexer be used as a decoder?
+6. How many data inputs are present in a 2:1 MUX?
+7. What is the relationship between the number of inputs and select lines in a MUX?
+8. What happens when the select input changes during operation?
+9. Which type of circuit is a Multiplexer: combinational or sequential?
+10. Can multiple Multiplexers be connected to construct a larger MUX?
+11. What is the main difference between a decoder and a Demultiplexer?
+12. Why are Multiplexers useful in communication systems?
+13. What is the role of data input D in a DEMUX?
+14. How can a MUX be used to implement Boolean functions?
 
 ## Result
 
-Thus, the 2:1 Multiplexer and 1:2 Demultiplexer were designed, implemented using Verilog HDL, successfully simulated using Synopsys VCS, and verified using Synopsys DVE.
-
+Thus, the 2:1 Multiplexer and 1:2 Demultiplexer were successfully designed and implemented using Verilog HDL. Their operation was simulated using Synopsys VCS and verified through waveform analysis in Synopsys DVE.
 
 
